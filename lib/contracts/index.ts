@@ -1,3 +1,4 @@
+export * from './address';
 export * from './channel';
 export * from './send-result';
 export * from './provider-result';

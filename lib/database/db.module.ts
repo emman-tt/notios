@@ -6,7 +6,7 @@ import { drizzle } from 'drizzle-orm/node-postgres';
   imports: [
     DrizzleModule.forRoot({
       drizzle,
-      connection: process.env.DATABASE_URL,
+      connection: process.env.DATABASE_URL!,
     }),
   ],
 })

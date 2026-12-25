@@ -7,6 +7,7 @@ import {
   timestamp,
   uuid,
 } from 'drizzle-orm/pg-core';
+import type { EndpointAddress } from '../contracts/address';
 
 export const suscribers = pgTable('suscribers', {
   id: text('id').primaryKey(),
@@ -27,7 +28,7 @@ export const endpoints = pgTable('endpoints', {
       onDelete: 'cascade',
     }),
   channel: text('channel').$type<'webpush' | 'email' | 'sms'>().notNull(),
-  address: jsonb('address').notNull(),
+  address: jsonb('address').$type<EndpointAddress>().notNull(),
   status: text().$type<'active' | 'invalid' | 'expired'>().notNull(),
   createdAt: timestamp('created_at', { withTimezone: true })
     .defaultNow()

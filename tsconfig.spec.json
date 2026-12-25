@@ -5,6 +5,7 @@
   },
   "include": [
     "apps/**/*",
-    "libs/**/*"
+    "lib/**/*",
+    "drizzle.config.ts"
   ]
 }
