@@ -8,6 +8,9 @@ import {
   uuid,
 } from 'drizzle-orm/pg-core';
 import type { EndpointAddress } from '../contracts/address';
+import type { ChannelName } from '../contracts/channel';
+import type { EndpointStatus } from '../contracts/endpoint';
+import type { SendResult } from '../contracts/send-result';
 
 export const suscribers = pgTable('suscribers', {
   id: text('id').primaryKey(),
@@ -27,9 +30,9 @@ export const endpoints = pgTable('endpoints', {
     .references(() => suscribers.id, {
       onDelete: 'cascade',
     }),
-  channel: text('channel').$type<'webpush' | 'email' | 'sms'>().notNull(),
+  channel: text('channel').$type<ChannelName>().notNull(),
   address: jsonb('address').$type<EndpointAddress>().notNull(),
-  status: text().$type<'active' | 'invalid' | 'expired'>().notNull(),
+  status: text().$type<EndpointStatus>().notNull(),
   createdAt: timestamp('created_at', { withTimezone: true })
     .defaultNow()
     .notNull(),
@@ -47,11 +50,9 @@ export const idempotencyKeys = pgTable('idempotency_keys', {
 export const deliveryEvents = pgTable('delivery_events', {
   id: uuid('id').primaryKey().defaultRandom(),
   idempotencyKey: text('idempotency_key').notNull(),
-  channel: text('channel').$type<'webpush' | 'email' | 'sms'>().notNull(),
+  channel: text('channel').$type<ChannelName>().notNull(),
   endpointId: uuid('endpoint_id').notNull(),
-  status: text('status')
-    .$type<'accepted' | 'invalid' | 'retryable' | 'fatal'>()
-    .notNull(),
+  status: text('status').$type<SendResult['status']>().notNull(),
   providerId: text('provider_id'),
   latencyMs: integer('latency_ms'),
   attempt: integer('attempt').notNull(),

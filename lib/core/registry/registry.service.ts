@@ -1,9 +1,7 @@
 import { Injectable } from '@nestjs/common';
-import type {
-  Endpoint,
-  EndpointAddress,
-  EndpointChannel,
-} from '../../database/db.types';
+import type { EndpointAddress } from '../../contracts/address';
+import type { ChannelName } from '../../contracts/channel';
+import type { Endpoint } from '../../database/db.types';
 import { EndpointRepository } from './endpoint.repository';
 import { RegisterDto } from './registry.dto';
 import { SuscriberRepository } from './suscriber.repository';
@@ -55,7 +53,7 @@ export class RegistryService {
 
   resolveEndpoints(
     subscriberId: string,
-    channel: EndpointChannel,
+    channel: ChannelName,
   ): Promise<Endpoint[]> {
     return this.endpointRepo.listActive(subscriberId, channel);
   }

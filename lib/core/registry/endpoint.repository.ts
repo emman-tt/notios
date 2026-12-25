@@ -2,13 +2,11 @@ import { Injectable } from '@nestjs/common';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import { and, eq, sql } from 'drizzle-orm';
+import type { EndpointAddress } from '../../contracts/address';
+import type { ChannelName } from '../../contracts/channel';
+import type { EndpointStatus } from '../../contracts/endpoint';
 import { endpoints } from '../../database/db.schema';
-import type {
-  Endpoint,
-  EndpointAddress,
-  EndpointChannel,
-  EndpointStatus,
-} from '../../database/db.types';
+import type { Endpoint } from '../../database/db.types';
 
 @Injectable()
 export class EndpointRepository {
@@ -24,7 +22,7 @@ export class EndpointRepository {
 
   async findByAddress(
     subscriberId: string,
-    channel: EndpointChannel,
+    channel: ChannelName,
     identity: string,
   ): Promise<Endpoint | null> {
     const match =
@@ -49,7 +47,7 @@ export class EndpointRepository {
 
   async listActive(
     subscriberId: string,
-    channel: EndpointChannel,
+    channel: ChannelName,
   ): Promise<Endpoint[]> {
     return this.db
       .select()
@@ -65,7 +63,7 @@ export class EndpointRepository {
 
   async insert(
     subscriberId: string,
-    channel: EndpointChannel,
+    channel: ChannelName,
     address: EndpointAddress,
   ): Promise<Endpoint> {
     const [row] = await this.db
