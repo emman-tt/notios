@@ -26,13 +26,4 @@ export class IdempotencyRepository {
       .delete(idempotencyKeys)
       .where(lt(idempotencyKeys.expiredAt, now));
   }
-
-  // Frees an expired key so it can be inserted again.
-  async deleteIfExpired(key: string, now: Date): Promise<void> {
-    await this.db
-      .delete(idempotencyKeys)
-      .where(
-        and(eq(idempotencyKeys.key, key), lt(idempotencyKeys.expiredAt, now)),
-      );
-  }
 }

@@ -1,6 +1,7 @@
 export * from './address';
 export * from './channel';
 export * from './endpoint';
+export * from './idempotency';
 export * from './send-result';
 export * from './provider-result';
 export * from './channel-job';
