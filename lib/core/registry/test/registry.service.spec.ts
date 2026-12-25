@@ -1,7 +1,7 @@
-import type { Endpoint } from '../../database/db.types';
-import { EndpointRepository } from './endpoint.repository';
-import { RegistryService } from './registry.service';
-import { SuscriberRepository } from './suscriber.repository';
+import type { Endpoint } from '../../../database/db.types';
+import { EndpointRepository } from '../endpoint.repository';
+import { RegistryService } from '../registry.service';
+import { SuscriberRepository } from '../suscriber.repository';
 
 describe('RegistryService', () => {
   const input = {
@@ -74,7 +74,6 @@ describe('RegistryService', () => {
 
     it('refreshes an existing endpoint and reactivates it', async () => {
       const invalid = { ...endpoint, status: 'invalid' as const };
-      suscribers.findById.mockResolvedValue({} as never);
       endpoints.findByAddress.mockResolvedValue(invalid);
 
       await expect(service.register(input)).resolves.toEqual({
@@ -83,7 +82,7 @@ describe('RegistryService', () => {
         address: input.address,
       });
 
-      expect(suscribers.insert).not.toHaveBeenCalled();
+      expect(suscribers.insert).toHaveBeenCalledWith('sub-1');
       expect(endpoints.setStatus).toHaveBeenCalledWith('ep-1', 'active');
       expect(endpoints.setAddress).toHaveBeenCalledWith('ep-1', input.address);
     });

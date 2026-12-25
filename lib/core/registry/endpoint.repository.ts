@@ -25,6 +25,8 @@ export class EndpointRepository {
     channel: ChannelName,
     identity: string,
   ): Promise<Endpoint | null> {
+    // Match on the channel's identity field, not the whole address JSON,
+    // so updated metadata (e.g. rotated webpush keys) still finds the endpoint.
     const match =
       channel === 'email'
         ? sql`lower(${endpoints.address}->>'email') = ${identity}`

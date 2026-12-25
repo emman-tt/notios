@@ -13,6 +13,7 @@ export class RegistryService {
     private endpointRepo: EndpointRepository,
   ) {}
 
+  // The channel-specific value that identifies an endpoint for a subscriber.
   addressIdentity(address: EndpointAddress): string {
     switch (address.channel) {
       case 'webpush':
@@ -29,7 +30,8 @@ export class RegistryService {
     const channel = address.channel;
     const identity = this.addressIdentity(address);
 
-    const suscriber = await this.suscriberRepo.insert(subscriberId);
+    // The insert is a no-op if the subscriber already exists.
+    await this.suscriberRepo.insert(subscriberId);
 
     const existing = await this.endpointRepo.findByAddress(
       subscriberId,
@@ -41,6 +43,8 @@ export class RegistryService {
       return this.endpointRepo.insert(subscriberId, channel, address);
     }
 
+    // Re-registering an endpoint refreshes its address and brings it back
+    // to active if it had been marked invalid/expired.
     if (existing.status !== 'active') {
       await this.endpointRepo.setStatus(existing.id, 'active');
     }
