@@ -1,0 +1,28 @@
+services:
+  prod_database:
+    container_name: notios_prod_db
+    image: postgres:16
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=${DB_USER}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+      - POSTGRES_DB=${DB_NAME}
+    volumes:
+      - pg-prod-data:/var/lib/postgresql/data
+
+  test_database:
+    container_name: notios_test_db
+    image: postgres:16
+    ports:
+      - "5431:5432"
+    environment:
+      - POSTGRES_USER=${DB_USER}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+      - POSTGRES_DB=${DB_NAME}
+    volumes:
+      - pg-test-data:/var/lib/postgresql/data
+
+volumes:
+   pg-prod-data:
+   pg-test-data:
