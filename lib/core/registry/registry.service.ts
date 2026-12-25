@@ -29,10 +29,7 @@ export class RegistryService {
     const channel = address.channel;
     const identity = this.addressIdentity(address);
 
-    const subscriber = await this.suscriberRepo.findById(subscriberId);
-    if (!subscriber) {
-      await this.suscriberRepo.insert(subscriberId);
-    }
+    const suscriber = await this.suscriberRepo.insert(subscriberId);
 
     const existing = await this.endpointRepo.findByAddress(
       subscriberId,

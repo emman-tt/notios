@@ -10,7 +10,13 @@ export class SuscriberRepository {
   constructor(@InjectDrizzle() private db: NodePgDatabase) {}
 
   async insert(id: string): Promise<Suscriber> {
-    const [row] = await this.db.insert(suscribers).values({ id }).returning();
+    const [row] = await this.db
+      .insert(suscribers)
+      .values({ id })
+      .onConflictDoNothing({
+        target: suscribers.id,
+      })
+      .returning();
     return row;
   }
 
